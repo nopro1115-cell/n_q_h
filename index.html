@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas - Nguyễn Mai Thanh Hà</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: #090814;
+            color: #ffffff;
+            font-family: 'Arial Black', 'Segoe UI', Impact, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            user-select: none;
+            padding: 20px 12px 36px;
+        }
+
+        /* Tuyết rơi */
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: #ffffff;
+            opacity: 0.85;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+
+        /* Gấu bông mờ nhẹ bay lên */
+        .floating-bear {
+            position: fixed;
+            bottom: -45px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            filter: blur(0.7px);
+            animation: bearFloat linear forwards;
+        }
+
+        @keyframes bearFloat {
+            0% { transform: translateY(0) translateX(0) rotate(-6deg) scale(0.88); opacity: 0; }
+            15% { opacity: 0.28; }
+            50% { transform: translateY(-50vh) translateX(16px) rotate(6deg) scale(1); opacity: 0.24; }
+            85% { opacity: 0.16; }
+            100% { transform: translateY(-110vh) translateX(-14px) rotate(-5deg) scale(0.92); opacity: 0; }
+        }
+
+        /* Ông già Noel lướt qua nền */
+        .santa-flyer {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(255, 80, 120, 0.55));
+            animation: santaDrift linear forwards;
+        }
+
+        @keyframes santaDrift {
+            0% {
+                transform: translateX(-12vw) translateY(0) rotate(-6deg) scale(0.9);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translateX(48vw) translateY(-18px) rotate(4deg) scale(1);
+                opacity: 0.6;
+            }
+            88% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateX(112vw) translateY(8px) rotate(-4deg) scale(0.92);
+                opacity: 0;
+            }
+        }
+
+        /* Tia pháo / pháo hoa nở bung */
+        .firework-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            font-size: 18px;
+            opacity: 0;
+            animation: sparkPop 1.4s ease-out forwards;
+        }
+
+        @keyframes sparkPop {
+            0% {
+                transform: translate(0, 0) scale(0.3) rotate(0deg);
+                opacity: 0.95;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(var(--dx, 40px), var(--dy, -55px)) scale(1.25) rotate(120deg);
+                opacity: 0;
+            }
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+
+        .top-star {
+            font-size: 32px;
+            color: #ffd700;
+            text-shadow: 0 0 14px #ffd700, 0 0 28px #ff9900;
+            margin-bottom: 2px;
+            animation: pulse 1.2s infinite alternate;
+        }
+
+        #tree-lines {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            z-index: 5;
+        }
+
+        .line-row {
+            font-weight: 900;
+            font-size: 20px;
+            line-height: 1.15;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            animation: popLine 0.18s ease-out;
+        }
+
+        .c-yellow { color: #ffe600; text-shadow: 0 0 10px rgba(255, 230, 0, 0.8); }
+        .c-red    { color: #ff3b5c; text-shadow: 0 0 10px rgba(255, 59, 92, 0.85); }
+        .c-cyan   { color: #18e6ff; text-shadow: 0 0 10px rgba(24, 230, 255, 0.85); }
+        .c-purple { color: #b44cff; text-shadow: 0 0 10px rgba(180, 76, 255, 0.85); }
+        .c-pink   { color: #ff4fa8; text-shadow: 0 0 10px rgba(255, 79, 168, 0.85); }
+        .c-green  { color: #19f579; text-shadow: 0 0 10px rgba(25, 245, 121, 0.85); }
+        .c-orange { color: #ff8c1a; text-shadow: 0 0 10px rgba(255, 140, 26, 0.85); }
+
+        @keyframes popLine {
+            from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .trunk-block {
+            margin-top: 2px;
+            font-weight: 900;
+            font-size: 16px;
+            line-height: 1.12;
+            color: #f0823a;
+            text-shadow: 0 0 10px rgba(240, 130, 58, 0.7);
+            text-align: center;
+        }
+
+        .trunk-line-1 { letter-spacing: 6px; }
+        .trunk-line-2 { letter-spacing: 3px; margin-top: 2px; }
+
+        .sticker-photo {
+            position: absolute;
+            width: 84px;
+            height: 84px;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 16px rgba(255, 150, 220, 0.45), 0 8px 20px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 6;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sticker-photo:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 0 0 24px rgba(255, 230, 0, 0.85);
+        }
+
+        .sticker-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .p-top-left  { left: 3%; top: 9%; transform: rotate(-10deg); }
+        .p-top-right { right: 3%; top: 10%; transform: rotate(9deg); }
+        .p-mid-left  { left: 1%; top: 47%; transform: rotate(-7deg); }
+        .p-mid-right { right: 1%; top: 48%; transform: rotate(8deg); }
+
+        .bottom-photos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 12px;
+            z-index: 6;
+        }
+
+        .bottom-photos .sticker-photo {
+            position: static;
+        }
+
+        .bottom-photos .sticker-photo:nth-child(1) { transform: rotate(-5deg); }
+        .bottom-photos .sticker-photo:nth-child(2) { transform: rotate(2deg); }
+        .bottom-photos .sticker-photo:nth-child(3) { transform: rotate(6deg); }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 10, 0.88);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            padding: 20px;
+        }
+
+        .lightbox-card {
+            max-width: 390px;
+            width: 100%;
+            background: #140c1c;
+            border: 2px solid #ffe600;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 0 32px rgba(255, 79, 168, 0.65);
+            text-align: center;
+        }
+
+        .lightbox-card img {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .close-btn {
+            margin-top: 10px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            border: 1.5px solid #ffe600;
+            background: transparent;
+            color: #ffe600;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.85; }
+            to { transform: scale(1.2); opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .line-row { font-size: 13px; letter-spacing: 0.6px; }
+            .trunk-block { font-size: 12px; }
+            .sticker-photo { width: 60px; height: 60px; border-radius: 10px; }
+            .p-top-left  { left: 1%; top: 5%; }
+            .p-top-right { right: 1%; top: 5%; }
+            .p-mid-left  { left: 1%; top: 43%; }
+            .p-mid-right { right: 1%; top: 43%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="top-star">★</div>
+
+        <div class="sticker-photo p-top-left" onclick="previewPhoto(0)"></div>
+        <div class="sticker-photo p-top-right" onclick="previewPhoto(0)"></div>
+        <div class="sticker-photo p-mid-left" onclick="previewPhoto(0)"></div>
+        <div class="sticker-photo p-mid-right" onclick="previewPhoto(0)"></div>
+
+        <div id="tree-lines"></div>
+        <div id="tree-trunk" class="trunk-block" style="display:none;">
+            <div class="trunk-line-1">||</div>
+            <div class="trunk-line-1">||</div>
+            <div class="trunk-line-2">====</div>
+        </div>
+
+        <div class="bottom-photos">
+            <div class="sticker-photo" onclick="previewPhoto(0)"></div>
+            <div class="sticker-photo" onclick="previewPhoto(0)"></div>
+            <div class="sticker-photo" onclick="previewPhoto(0)"></div>
+        </div>
+    </div>
+
+    <div id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-card">
+            <img id="lightbox-img" src="" alt="">
+            <button class="close-btn" onclick="hideLightbox()">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            const flakes = ['❄', '❅', '❆', '•'];
+            snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3.5 + 3.5) + 's';
+            snow.style.fontSize = (Math.random() * 11 + 10) + 'px';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 7500);
+        }
+        setInterval(createSnow, 200);
+
+        function createFloatingBear() {
+            const bear = document.createElement('div');
+            bear.className = 'floating-bear';
+            const critters = ['🧸', '🐻', '🐻‍❄️'];
+            bear.textContent = critters[Math.floor(Math.random() * critters.length)];
+            bear.style.left = (Math.random() * 88 + 6) + 'vw';
+            bear.style.fontSize = (Math.random() * 16 + 20) + 'px';
+            const duration = Math.random() * 6 + 8;
+            bear.style.animationDuration = duration + 's';
+            document.body.appendChild(bear);
+            setTimeout(() => bear.remove(), duration * 1000 + 200);
+        }
+        for (let k = 0; k < 3; k++) setTimeout(createFloatingBear, k * 1600);
+        setInterval(createFloatingBear, 2800);
+
+        // Ông già Noel bay ngang qua trời
+        function createSanta() {
+            const santa = document.createElement('div');
+            santa.className = 'santa-flyer';
+            santa.textContent = Math.random() < 0.8 ? '🎅' : '🤶';
+            santa.style.top = (Math.random() * 55 + 10) + 'vh';
+            santa.style.fontSize = (Math.random() * 14 + 26) + 'px';
+            const duration = Math.random() * 5 + 7;
+            santa.style.animationDuration = duration + 's';
+            document.body.appendChild(santa);
+            setTimeout(() => santa.remove(), duration * 1000 + 200);
+        }
+        setTimeout(createSanta, 1200);
+        setInterval(createSanta, 4500);
+
+        // Pháo hoa / pháo sáng nở từng cụm ngẫu nhiên
+        function burstFirework() {
+            const centerX = Math.random() * 80 + 10;
+            const centerY = Math.random() * 55 + 12;
+            const symbols = ['🎆', '🎇', '✨', '💥', '🌟'];
+            const count = 8;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const dist = Math.random() * 45 + 35;
+                const dx = Math.cos(angle) * dist + 'px';
+                const dy = Math.sin(angle) * dist + 'px';
+
+                const spark = document.createElement('div');
+                spark.className = 'firework-spark';
+                spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                spark.style.left = centerX + 'vw';
+                spark.style.top = centerY + 'vh';
+                spark.style.setProperty('--dx', dx);
+                spark.style.setProperty('--dy', dy);
+                document.body.appendChild(spark);
+
+                setTimeout(() => spark.remove(), 1450);
+            }
+        }
+        setTimeout(burstFirework, 700);
+        setInterval(burstFirework, 2200);
+
+        const fullName = "NGUYỄN MAI THANH HÀ";
+        const colorClasses = ['c-yellow', 'c-red', 'c-cyan', 'c-purple', 'c-pink', 'c-green', 'c-orange'];
+        const treeLinesEl = document.getElementById('tree-lines');
+        const trunkEl = document.getElementById('tree-trunk');
+
+        const rows = [];
+        for (let len = 1; len <= fullName.length; len++) {
+            const slice = fullName.slice(fullName.length - len);
+            if (rows.length === 0 || slice.trim() !== rows[rows.length - 1].trim()) {
+                rows.push(slice.trimStart());
+            }
+        }
+
+        let rIdx = 0;
+        function renderNextLine() {
+            if (rIdx < rows.length) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'line-row ' + colorClasses[rIdx % colorClasses.length];
+                rowDiv.textContent = rows[rIdx];
+                treeLinesEl.appendChild(rowDiv);
+                rIdx++;
+                setTimeout(renderNextLine, 95);
+            } else {
+                trunkEl.style.display = 'block';
+            }
+        }
+
+        const photos = ["anh1.jpg", "anh2.jpg", "anh3.jpg"];
+
+        function renderStickers() {
+            const stickers = document.querySelectorAll('.sticker-photo');
+            stickers.forEach((box, i) => {
+                const src = photos[i % photos.length];
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = '';
+                img.onerror = () => { box.style.display = 'none'; };
+                box.innerHTML = '';
+                box.appendChild(img);
+            });
+        }
+
+        function previewPhoto(index) {
+            const img = document.getElementById('lightbox-img');
+            img.src = photos[index % photos.length];
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function hideLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function closeLightbox(e) {
+            if (e.target.id === 'lightbox') hideLightbox();
+        }
+
+        renderStickers();
+        renderNextLine();
+    </script>
+</body>
+</html>
